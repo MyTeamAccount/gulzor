@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Button, 
@@ -11,10 +11,11 @@ import {
 } from '../components';
 import { api } from '../services/api';
 import { PlantDetailResponse, OrderCreate } from '../types/api';
-import { calcDiscount, calcFinalPrice, formatPrice } from '../utils';
+import { calcDiscount, calcFinalPrice, formatPrice } from '../utils/priceFormat';
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [plant, setPlant] = useState<PlantDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,6 +26,7 @@ export const ProductDetailPage: React.FC = () => {
     type: ToastType;
     title: string;
     message?: string;
+    duration?: number;
   }>>([]);
 
   // Form state
@@ -40,6 +42,7 @@ export const ProductDetailPage: React.FC = () => {
       
       try {
         setLoading(true);
+        setError(null);
         const data = await api.getPlantDetail(parseInt(id));
         setPlant(data);
       } catch (err) {
@@ -106,7 +109,10 @@ export const ProductDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-500"></div>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-500 mx-auto mb-4"></div>
+          <p className="text-gray-600">Mahsulot yuklanmoqda...</p>
+        </div>
       </div>
     );
   }
@@ -116,7 +122,10 @@ export const ProductDetailPage: React.FC = () => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">O'simlik topilmadi</h2>
-          <p className="text-gray-600">{error}</p>
+          <p className="text-gray-600 mb-4">{error}</p>
+          <Button onClick={() => navigate('/products')}>
+            Mahsulotlarga qaytish
+          </Button>
         </div>
       </div>
     );
@@ -126,7 +135,7 @@ export const ProductDetailPage: React.FC = () => {
   const discountAmount = calcDiscount(plant.price, plant.discount_percent);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen py-8">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Image Gallery */}
@@ -300,7 +309,10 @@ export const ProductDetailPage: React.FC = () => {
       </Modal>
 
       {/* Toast Container */}
-      <ToastContainer toasts={toasts} onClose={removeToast} />
+      <ToastContainer 
+        toasts={toasts.map(toast => ({ ...toast, onClose: removeToast }))} 
+        onClose={removeToast} 
+      />
     </div>
   );
 };

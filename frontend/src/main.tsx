@@ -2,12 +2,21 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
-import HomePage from './pages/HomePage'
-import PlantDetailPage from './pages/PlantDetailPage'
+import { HomePage } from './pages/HomePage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
+import { ProductsPage } from './pages/ProductsPage'
+import { AppLayout } from './components/AppLayout'
 
 const router = createBrowserRouter([
-  { path: '/', element: <HomePage /> },
-  { path: '/plants/:id', element: <PlantDetailPage /> },
+  {
+    path: '/',
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'products', element: <ProductsPage /> },
+      { path: 'plants/:id', element: <ProductDetailPage /> },
+    ],
+  },
 ])
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

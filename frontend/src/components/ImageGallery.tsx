@@ -43,7 +43,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           <AnimatePresence mode="wait">
             <motion.img
               key={currentIndex}
-              src={images[currentIndex]}
+              src={images[currentIndex] || '/placeholder-plant.jpg'}
               alt={`${alt} - Image ${currentIndex + 1}`}
               className="w-full h-full object-cover"
               initial={{ opacity: 0 }}
@@ -98,7 +98,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               aria-label={`Go to image ${index + 1}`}
             >
               <img
-                src={image}
+                src={image || '/placeholder-plant.jpg'}
                 alt={`${alt} thumbnail ${index + 1}`}
                 className="w-full h-full object-cover"
                 loading="lazy"

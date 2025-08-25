@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { FireIcon } from '@heroicons/react/24/outline';
+import { Button } from './Button';
 
 interface CardProps {
   children: React.ReactNode;
@@ -57,41 +59,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     <Card onClick={onClick} className="group">
       <div className="relative">
         <img
-          src={image}
+          src={image || '/placeholder-plant.jpg'}
           alt={name}
           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
         />
         {isTrending && (
-          <div className="absolute top-2 left-2 bg-accent-500 text-white px-2 py-1 rounded-lg text-xs font-medium">
+          <div className="absolute top-2 left-2 bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1">
+            <FireIcon className="w-3 h-3" />
             Trending
           </div>
         )}
         {discountPercent > 0 && (
-          <div className="absolute top-2 right-2 bg-error-500 text-white px-2 py-1 rounded-lg text-xs font-medium">
+          <div className="absolute top-2 right-2 bg-gradient-to-r from-red-500 to-pink-500 text-white px-3 py-1 rounded-full text-xs font-medium">
             -{discountPercent}%
           </div>
         )}
       </div>
       
       <div className="p-4">
-        <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">{name}</h3>
+        <h3 className="font-semibold text-gray-900 mb-3 line-clamp-2 text-lg">{name}</h3>
         
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            {discountPercent > 0 ? (
-              <>
-                <span className="text-lg font-bold text-primary-500">
-                  {finalPrice.toLocaleString()} so'm
-                </span>
-                <span className="text-sm text-gray-500 line-through">
+        <div className="space-y-3 mb-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {discountPercent > 0 ? (
+                <>
+                  <span className="text-xl font-bold text-primary-500">
+                    {finalPrice.toLocaleString()} so'm
+                  </span>
+                  <span className="text-sm text-gray-500 line-through">
+                    {price.toLocaleString()} so'm
+                  </span>
+                </>
+              ) : (
+                <span className="text-xl font-bold text-primary-500">
                   {price.toLocaleString()} so'm
                 </span>
-              </>
-            ) : (
-              <span className="text-lg font-bold text-primary-500">
-                {price.toLocaleString()} so'm
-              </span>
+              )}
+            </div>
+            {discountPercent > 0 && (
+              <div className="text-xs text-gray-500">
+                {discountPercent}% tejaysiz
+              </div>
             )}
           </div>
         </div>
@@ -99,7 +109,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <Button
           variant="primary"
           size="sm"
-          className="w-full"
+          className="w-full hover:scale-105 transition-transform"
           onClick={(e) => {
             e.stopPropagation();
             onBuyClick?.();

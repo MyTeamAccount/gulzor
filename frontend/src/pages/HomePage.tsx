@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { 
   ShoppingBagIcon, 
   UserGroupIcon, 
@@ -19,11 +20,15 @@ import { HomeResponse } from '../types/api';
 
 export const HomePage: React.FC = () => {
   const { data: homeData, loading, error } = useApi<HomeResponse>('/home/');
+  const navigate = useNavigate();
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-500"></div>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-500 mx-auto mb-4"></div>
+          <p className="text-gray-600">Ma'lumotlar yuklanmoqda...</p>
+        </div>
       </div>
     );
   }
@@ -33,14 +38,17 @@ export const HomePage: React.FC = () => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Xatolik yuz berdi</h2>
-          <p className="text-gray-600">Ma'lumotlarni yuklashda muammo bor</p>
+          <p className="text-gray-600 mb-4">Ma'lumotlarni yuklashda muammo bor</p>
+          <Button onClick={() => window.location.reload()}>
+            Qayta urinish
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-primary-50 to-accent-50 py-20">
         <div className="container mx-auto px-4">
@@ -56,14 +64,29 @@ export const HomePage: React.FC = () => {
               <p className="text-xl text-gray-600 mb-8">
                 Yangi trenddagi o'simliklarni hozir buyurtma bering va uyingizni yashil qiling
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-lg px-8 py-4">
-                  Hozir buyurtma bering
-                </Button>
-                <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-                  Mahsulotlarni ko'rish
-                </Button>
-              </div>
+                             <div className="flex flex-col sm:flex-row gap-4">
+                 <Button 
+                   size="lg" 
+                   className="text-lg px-8 py-4"
+                   onClick={() => {
+                     // Scroll to products section
+                     const productsSection = document.querySelector('#products-section');
+                     if (productsSection) {
+                       productsSection.scrollIntoView({ behavior: 'smooth' });
+                     }
+                   }}
+                 >
+                   Hozir buyurtma bering
+                 </Button>
+                                   <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="text-lg px-8 py-4"
+                    onClick={() => navigate('/products')}
+                  >
+                    Mahsulotlarni ko'rish
+                  </Button>
+               </div>
               <p className="text-sm text-gray-500 mt-4">
                 Tanlangan mahsulotlarda bepul yetkazib berish
               </p>
@@ -78,7 +101,7 @@ export const HomePage: React.FC = () => {
               {homeData.trending.length > 0 && (
                 <div className="relative">
                   <img
-                    src={homeData.trending[0].cover_image}
+                    src={homeData.trending[0].cover_image || '/placeholder-plant.jpg'}
                     alt={homeData.trending[0].name}
                     className="w-full h-96 object-cover rounded-2xl shadow-2xl"
                     loading="lazy"
@@ -92,7 +115,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Products Carousel */}
-      <section className="py-16">
+      <section id="products-section" className="py-16">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -109,17 +132,18 @@ export const HomePage: React.FC = () => {
             </p>
           </motion.div>
 
-          <Carousel autoplayInterval={4000} className="h-96">
+          <Carousel autoplay={true} autoplayInterval={4000} className="h-96">
             {homeData.carousel.map((plant) => (
               <div key={plant.id} className="px-4">
-                <ProductCard
-                  image={plant.cover_image}
-                  name={plant.name}
-                  price={plant.price}
-                  discountPercent={plant.discount_percent}
-                  isTrending={plant.is_trending}
-                  onBuyClick={() => console.log('Buy clicked:', plant.id)}
-                />
+                                 <ProductCard
+                   image={plant.cover_image}
+                   name={plant.name}
+                   price={plant.price}
+                   discountPercent={plant.discount_percent}
+                   isTrending={plant.is_trending}
+                   onClick={() => navigate(`/plants/${plant.id}`)}
+                   onBuyClick={() => navigate(`/plants/${plant.id}`)}
+                 />
               </div>
             ))}
           </Carousel>
@@ -195,7 +219,7 @@ export const HomePage: React.FC = () => {
               <Card key={shop.id} className="w-80 flex-shrink-0">
                 <div className="relative h-48">
                   <img
-                    src={shop.cover_image}
+                    src={shop.cover_image || '/placeholder-shop.jpg'}
                     alt={shop.name}
                     className="w-full h-full object-cover"
                     loading="lazy"

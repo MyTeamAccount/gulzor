@@ -10,6 +10,7 @@ export interface CarouselPlantResponse {
   price: number;
   discount_percent: number;
   cover_image: string;
+  is_trending: boolean;
 }
 
 export interface TopStatResponse {
@@ -50,6 +51,12 @@ export interface PlantImageResponse {
   order_index: number;
 }
 
+export interface CategoryResponse {
+  id: number;
+  name: string;
+  slug: string;
+}
+
 export interface PlantDetailResponse {
   id: number;
   name: string;
@@ -59,6 +66,7 @@ export interface PlantDetailResponse {
   discount_percent: number;
   is_trending: boolean;
   category_id?: number;
+  category?: CategoryResponse;
   images: PlantImageResponse[];
   created_at: string;
   updated_at: string;

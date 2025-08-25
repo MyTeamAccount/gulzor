@@ -156,16 +156,16 @@ def create_plants(db: Session, categories):
 def create_plant_images(db: Session, plants):
     """Create sample plant images."""
     sample_images = [
-        "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
-        "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
-        "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
-        "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
-        "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
-        "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
-        "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
-        "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
-        "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
-        "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
+        "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
+        "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
+        "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
+         "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
+         "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
     ]
     
     for i, plant in enumerate(plants):

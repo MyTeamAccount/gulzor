@@ -6,3 +6,5 @@ export { StatCard } from './StatCard';
 export { Toast, ToastContainer } from './Toast';
 export type { ToastType } from './Toast';
 export { ImageGallery } from './ImageGallery';
+export { Navigation } from './Navigation';
+export { AppLayout } from './AppLayout';

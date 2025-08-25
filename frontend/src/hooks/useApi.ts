@@ -34,7 +34,13 @@ export function useApi<T>(endpoint: string): UseApiResult<T> {
           result = await api.getTopStats() as T;
           break;
         default:
-          throw new Error(`Unknown endpoint: ${endpoint}`);
+          // For dynamic endpoints like plant details
+          if (endpoint.startsWith('/plants/') && endpoint !== '/plants/') {
+            const id = parseInt(endpoint.split('/')[2]);
+            result = await api.getPlantDetail(id) as T;
+          } else {
+            throw new Error(`Unknown endpoint: ${endpoint}`);
+          }
       }
       
       setData(result);

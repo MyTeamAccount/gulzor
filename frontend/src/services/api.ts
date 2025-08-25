@@ -28,7 +28,8 @@ async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> 
   });
 
   if (!response.ok) {
-    throw new ApiError(response.status, `API Error: ${response.statusText}`);
+    const errorText = await response.text().catch(() => response.statusText);
+    throw new ApiError(response.status, `API Error: ${errorText}`);
   }
 
   return response.json();
@@ -60,7 +61,7 @@ export const api = {
   },
 
   getPlantDetail: (id: number): Promise<PlantDetailResponse> =>
-    fetchApi<PlantDetailResponse>(`/plants/${id}`),
+    fetchApi<PlantDetailResponse>(`/plants/${id}/`),
 
   // Orders
   createOrder: (orderData: OrderCreate): Promise<OrderCreateResponse> =>
@@ -107,7 +108,7 @@ export const api = {
 
   // Stats
   getTopStats: (): Promise<{ key: string; label: string; value: number }[]> =>
-    fetchApi<{ key: string; label: string; value: number }[]>('/stats/top'),
+    fetchApi<{ key: string; label: string; value: number }[]>('/stats/top/'),
 };
 
 
