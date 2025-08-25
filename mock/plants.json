@@ -1,0 +1,100 @@
+{
+  "content": [
+    {
+      "id": 1,
+      "name": "Monstera Deliciosa",
+      "slug": "monstera-deliciosa",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
+      "price": 150000,
+      "discount_percent": 10,
+      "is_trending": true
+    },
+    {
+      "id": 2,
+      "name": "Snake Plant",
+      "slug": "snake-plant",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
+      "price": 80000,
+      "discount_percent": 0,
+      "is_trending": true
+    },
+    {
+      "id": 3,
+      "name": "Peace Lily",
+      "slug": "peace-lily",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
+      "price": 120000,
+      "discount_percent": 15,
+      "is_trending": false
+    },
+    {
+      "id": 4,
+      "name": "ZZ Plant",
+      "slug": "zz-plant",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
+      "price": 95000,
+      "discount_percent": 5,
+      "is_trending": true
+    },
+    {
+      "id": 5,
+      "name": "Rose Bush",
+      "slug": "rose-bush",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
+      "price": 200000,
+      "discount_percent": 20,
+      "is_trending": true
+    },
+    {
+      "id": 6,
+      "name": "Lavender",
+      "slug": "lavender",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
+      "price": 75000,
+      "discount_percent": 0,
+      "is_trending": false
+    },
+    {
+      "id": 7,
+      "name": "Hydrangea",
+      "slug": "hydrangea",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
+      "price": 180000,
+      "discount_percent": 10,
+      "is_trending": true
+    },
+    {
+      "id": 8,
+      "name": "Orchid",
+      "slug": "orchid",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
+      "price": 250000,
+      "discount_percent": 25,
+      "is_trending": true
+    },
+    {
+      "id": 9,
+      "name": "Tulip Bulbs",
+      "slug": "tulip-bulbs",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400",
+      "price": 60000,
+      "discount_percent": 0,
+      "is_trending": false
+    },
+    {
+      "id": 10,
+      "name": "Daffodil",
+      "slug": "daffodil",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400",
+      "price": 45000,
+      "discount_percent": 15,
+      "is_trending": false
+    }
+  ],
+  "pageable": {
+    "page": 0,
+    "size": 10,
+    "totalElements": 10,
+    "totalPages": 1
+  }
+}

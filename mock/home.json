@@ -1,0 +1,143 @@
+{
+  "trending": [
+    {
+      "id": 1,
+      "name": "Monstera Deliciosa",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 2,
+      "name": "Snake Plant",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    },
+    {
+      "id": 5,
+      "name": "Rose Bush",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 4,
+      "name": "ZZ Plant",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    },
+    {
+      "id": 7,
+      "name": "Hydrangea",
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 8,
+      "name": "Orchid",
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    }
+  ],
+  "carousel": [
+    {
+      "id": 1,
+      "name": "Monstera Deliciosa",
+      "price": 150000,
+      "discount_percent": 10,
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 2,
+      "name": "Snake Plant",
+      "price": 80000,
+      "discount_percent": 0,
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    },
+    {
+      "id": 3,
+      "name": "Peace Lily",
+      "price": 120000,
+      "discount_percent": 15,
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 4,
+      "name": "ZZ Plant",
+      "price": 95000,
+      "discount_percent": 5,
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    },
+    {
+      "id": 5,
+      "name": "Rose Bush",
+      "price": 200000,
+      "discount_percent": 20,
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 7,
+      "name": "Hydrangea",
+      "price": 180000,
+      "discount_percent": 10,
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    },
+    {
+      "id": 8,
+      "name": "Orchid",
+      "price": 250000,
+      "discount_percent": 25,
+      "cover_image": "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=400"
+    },
+    {
+      "id": 10,
+      "name": "Daffodil",
+      "price": 45000,
+      "discount_percent": 15,
+      "cover_image": "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    }
+  ],
+  "top_stats": [
+    {
+      "key": "total_orders",
+      "label": "Total orders",
+      "value": 3
+    },
+    {
+      "key": "happy_customers",
+      "label": "Happy customers",
+      "value": 2
+    },
+    {
+      "key": "top_sellers",
+      "label": "Top sellers",
+      "value": 6
+    }
+  ],
+  "shops": [
+    {
+      "id": 1,
+      "name": "Gulzor Do'kon",
+      "location_text": "Tashkent, Chilonzor",
+      "lat": 41.2995,
+      "lng": 69.2401,
+      "cover_image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400"
+    },
+    {
+      "id": 2,
+      "name": "Green Garden",
+      "location_text": "Tashkent, Yunusabad",
+      "lat": 41.3671,
+      "lng": 69.2872,
+      "cover_image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400"
+    },
+    {
+      "id": 3,
+      "name": "Plant Paradise",
+      "location_text": "Tashkent, Shayhontohur",
+      "lat": 41.3111,
+      "lng": 69.2797,
+      "cover_image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400"
+    },
+    {
+      "id": 4,
+      "name": "Flower World",
+      "location_text": "Tashkent, Sergeli",
+      "lat": 41.2044,
+      "lng": 69.2167,
+      "cover_image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400"
+    }
+  ]
+}
