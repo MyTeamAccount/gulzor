@@ -135,14 +135,15 @@ export const ProductDetailPage: React.FC = () => {
   const discountAmount = calcDiscount(plant.price, plant.discount_percent);
 
   return (
-    <div className="min-h-screen py-8">
+    <div className="min-h-screen py-6 sm:py-8">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Image Gallery */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
+            className="order-2 lg:order-1"
           >
             <ImageGallery
               images={plant.images.map(img => img.url)}
@@ -155,10 +156,10 @@ export const ProductDetailPage: React.FC = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-6"
+            className="space-y-4 sm:space-y-6 order-1 lg:order-2"
           >
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                 {plant.name}
               </h1>
               {plant.is_trending && (
@@ -169,15 +170,15 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Price Block */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
               <div className="space-y-4">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
                   {plant.discount_percent > 0 ? (
                     <>
-                      <span className="text-3xl font-bold text-primary-500">
+                      <span className="text-2xl sm:text-3xl font-bold text-primary-500">
                         {formatPrice(finalPrice)}
                       </span>
-                      <span className="text-xl text-gray-500 line-through">
+                      <span className="text-lg sm:text-xl text-gray-500 line-through">
                         {formatPrice(plant.price)}
                       </span>
                       <span className="bg-error-500 text-white px-2 py-1 rounded-lg text-sm font-medium">
@@ -185,7 +186,7 @@ export const ProductDetailPage: React.FC = () => {
                       </span>
                     </>
                   ) : (
-                    <span className="text-3xl font-bold text-primary-500">
+                    <span className="text-2xl sm:text-3xl font-bold text-primary-500">
                       {formatPrice(plant.price)}
                     </span>
                   )}
@@ -199,7 +200,7 @@ export const ProductDetailPage: React.FC = () => {
 
                 <Button
                   size="lg"
-                  className="w-full text-lg"
+                  className="w-full text-base sm:text-lg"
                   onClick={() => setIsModalOpen(true)}
                 >
                   Sotib olish
@@ -208,19 +209,19 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Description */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
                 Tavsif
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
                 {plant.description}
               </p>
             </div>
 
             {/* Category */}
             {plant.category && (
-              <div className="bg-white rounded-2xl p-6 shadow-lg">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">
+              <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
+                <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
                   Kategoriya
                 </h3>
                 <span className="inline-block bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm font-medium">
@@ -239,7 +240,7 @@ export const ProductDetailPage: React.FC = () => {
         title="Buyurtma berish"
         size="md"
       >
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
               Ism *
@@ -251,7 +252,7 @@ export const ProductDetailPage: React.FC = () => {
               value={formData.name}
               onChange={handleInputChange}
               required
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm sm:text-base"
               placeholder="Ismingizni kiriting"
             />
           </div>
@@ -267,7 +268,7 @@ export const ProductDetailPage: React.FC = () => {
               value={formData.phone}
               onChange={handleInputChange}
               required
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm sm:text-base"
               placeholder="+998 90 123 45 67"
             />
           </div>
@@ -283,12 +284,12 @@ export const ProductDetailPage: React.FC = () => {
               onChange={handleInputChange}
               required
               rows={3}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm sm:text-base"
               placeholder="To'liq manzilni kiriting"
             />
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <Button
               type="button"
               variant="outline"

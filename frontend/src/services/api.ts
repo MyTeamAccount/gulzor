@@ -1,3 +1,4 @@
+import { clearImageCache } from '../utils/imageUtils';
 import {
   HomeResponse,
   PlantListResponse,
@@ -10,6 +11,8 @@ import {
 
 const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000/api/v1';
 
+console.log('API_BASE:', API_BASE); // Debug log
+
 class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -19,22 +22,127 @@ class ApiError extends Error {
 
 async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
-  const response = await fetch(url, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-    ...options,
-  });
+  
+  console.log('Fetching:', url); // Debug log
+  
+  try {
+    // Add timeout to prevent hanging requests
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+    
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+      signal: controller.signal,
+      ...options,
+    });
 
-  if (!response.ok) {
-    const errorText = await response.text().catch(() => response.statusText);
-    throw new ApiError(response.status, `API Error: ${errorText}`);
+    clearTimeout(timeoutId);
+    console.log('Response status:', response.status); // Debug log
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => response.statusText);
+      console.error('API Error Response:', errorText); // Debug log
+      throw new ApiError(response.status, `API Error (${response.status}): ${errorText}`);
+    }
+
+    const data = await response.json();
+    console.log('API Response:', data); // Debug log
+    return data;
+  } catch (error) {
+    console.error('Fetch Error:', error); // Debug log
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new ApiError(0, 'Request timeout: Server response too slow');
+    }
+    throw new ApiError(0, `Network Error: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
-
-  return response.json();
 }
 
+// New ApiService class
+class ApiService {
+  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+    const url = `${API_BASE}${endpoint}`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+
+    try {
+      console.log(`🌐 API Request: ${url}`);
+      
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          ...options.headers,
+        },
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log(`✅ API Response: ${url}`, data);
+      return data;
+    } catch (error) {
+      clearTimeout(timeoutId);
+      
+      if (error instanceof Error) {
+        if (error.name === 'AbortError') {
+          throw new Error('Request timeout - server response too slow');
+        }
+        throw new Error(`Network error: ${error.message}`);
+      }
+      
+      throw new Error('Unknown network error occurred');
+    }
+  }
+
+  // GET request
+  async get<T>(endpoint: string): Promise<T> {
+    return this.request<T>(endpoint);
+  }
+
+  // POST request
+  async post<T>(endpoint: string, data: any): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  // PUT request
+  async put<T>(endpoint: string, data: any): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  // DELETE request
+  async delete<T>(endpoint: string): Promise<T> {
+    return this.request<T>(endpoint, {
+      method: 'DELETE',
+    });
+  }
+
+  // Clear image cache when data is updated
+  clearCache() {
+    clearImageCache();
+    console.log('🔄 Cache cleared due to data update');
+  }
+}
+
+export const apiService = new ApiService();
+
+// Legacy API exports for backward compatibility
 export const api = {
   // Home
   getHome: (): Promise<HomeResponse> => 

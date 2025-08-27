@@ -64,17 +64,17 @@ export const StatCard: React.FC<StatCardProps> = ({
       initial={{ opacity: 0, y: 20 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5 }}
-      className={`bg-white rounded-2xl p-6 shadow-lg ${className}`}
+      className={`bg-white rounded-2xl p-4 sm:p-6 shadow-lg ${className}`}
     >
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center space-x-3 sm:space-x-4">
         <div className="flex-shrink-0">
-          <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600">
             {icon}
           </div>
         </div>
         <div className="flex-1">
-          <p className="text-sm font-medium text-gray-600 mb-1">{label}</p>
-          <p className="text-3xl font-bold text-gray-900">
+          <p className="text-xs sm:text-sm font-medium text-gray-600 mb-1">{label}</p>
+          <p className="text-2xl sm:text-3xl font-bold text-gray-900">
             {displayValue.toLocaleString()}
             {suffix}
           </p>

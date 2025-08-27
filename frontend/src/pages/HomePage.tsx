@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -17,10 +17,21 @@ import {
 } from '../components';
 import { useApi } from '../hooks/useApi';
 import { HomeResponse } from '../types/api';
+import { getImageUrl } from '../utils/imageUtils';
 
 export const HomePage: React.FC = () => {
-  const { data: homeData, loading, error } = useApi<HomeResponse>('/home/');
+  const { data: homeData, loading, error, refetch, clearCache } = useApi<HomeResponse>('/home/');
   const navigate = useNavigate();
+
+  // Clear cache when component mounts (for fresh data)
+  useEffect(() => {
+    // Clear cache every 5 minutes to ensure fresh images
+    const interval = setInterval(() => {
+      clearCache();
+    }, 5 * 60 * 1000); // 5 minutes
+
+    return () => clearInterval(interval);
+  }, [clearCache]);
 
   if (loading) {
     return (
@@ -39,9 +50,14 @@ export const HomePage: React.FC = () => {
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Xatolik yuz berdi</h2>
           <p className="text-gray-600 mb-4">Ma'lumotlarni yuklashda muammo bor</p>
-          <Button onClick={() => window.location.reload()}>
-            Qayta urinish
-          </Button>
+          <div className="space-x-4">
+            <Button onClick={() => refetch()}>
+              Qayta urinish
+            </Button>
+            <Button variant="outline" onClick={() => clearCache()}>
+              Cache tozalash
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -50,43 +66,44 @@ export const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary-50 to-accent-50 py-20">
+      <section className="relative bg-gradient-to-br from-primary-50 to-accent-50 py-12 sm:py-16 lg:py-20">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
+              className="text-center lg:text-left"
             >
-              <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
                 Tabiatni uyingizga olib keling
               </h1>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 leading-relaxed">
                 Yangi trenddagi o'simliklarni hozir buyurtma bering va uyingizni yashil qiling
               </p>
-                             <div className="flex flex-col sm:flex-row gap-4">
-                 <Button 
-                   size="lg" 
-                   className="text-lg px-8 py-4"
-                   onClick={() => {
-                     // Scroll to products section
-                     const productsSection = document.querySelector('#products-section');
-                     if (productsSection) {
-                       productsSection.scrollIntoView({ behavior: 'smooth' });
-                     }
-                   }}
-                 >
-                   Hozir buyurtma bering
-                 </Button>
-                                   <Button 
-                    variant="outline" 
-                    size="lg" 
-                    className="text-lg px-8 py-4"
-                    onClick={() => navigate('/products')}
-                  >
-                    Mahsulotlarni ko'rish
-                  </Button>
-               </div>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                <Button 
+                  size="lg" 
+                  className="text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
+                  onClick={() => {
+                    // Scroll to products section
+                    const productsSection = document.querySelector('#products-section');
+                    if (productsSection) {
+                      productsSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                >
+                  Hozir buyurtma bering
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
+                  onClick={() => navigate('/products')}
+                >
+                  Mahsulotlarni ko'rish
+                </Button>
+              </div>
               <p className="text-sm text-gray-500 mt-4">
                 Tanlangan mahsulotlarda bepul yetkazib berish
               </p>
@@ -96,17 +113,17 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative"
+              className="relative order-first lg:order-last"
             >
               {homeData.trending.length > 0 && (
                 <div className="relative">
                   <img
-                    src={homeData.trending[0].cover_image || '/placeholder-plant.jpg'}
+                    src={getImageUrl(homeData.trending[0].cover_image)}
                     alt={homeData.trending[0].name}
-                    className="w-full h-96 object-cover rounded-2xl shadow-2xl"
+                    className=" h-64 sm:h-80"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
+                  <div className="absolute "></div>
                 </div>
               )}
             </motion.div>
@@ -115,52 +132,58 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Products Carousel */}
-      <section id="products-section" className="py-16">
-        <div className="container mx-auto px-4">
+      <section id="products-section" className="py-12 sm:py-16 pb-16 sm:pb-20">
+        <div className="container mx-8 px-4 sm:px-6 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
               Trenddagi mahsulotlar
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
+            <p className="text-gray-600 max-w-2xl mx-auto px-4">
               Eng ko'p sotiladigan va sevimli o'simliklarimizni tanlang
             </p>
           </motion.div>
 
-          <Carousel autoplay={true} autoplayInterval={4000} className="h-96">
-            {homeData.carousel.map((plant) => (
-              <div key={plant.id} className="px-4">
-                                 <ProductCard
-                   image={plant.cover_image}
-                   name={plant.name}
-                   price={plant.price}
-                   discountPercent={plant.discount_percent}
-                   isTrending={plant.is_trending}
-                   onClick={() => navigate(`/plants/${plant.id}`)}
-                   onBuyClick={() => navigate(`/plants/${plant.id}`)}
-                 />
-              </div>
-            ))}
-          </Carousel>
+          <div className="relative">
+            <Carousel 
+              autoplay={true} 
+              autoplayInterval={5000} 
+              className="h-auto min-h-[540px] sm:min-h-[500px] lg:min-h-[550px]"
+              cardsPerSlide={{ mobile: 1, tablet: 2, desktop: 3 }}
+            >
+              {homeData.carousel.map((plant) => (
+                <ProductCard
+                  key={plant.id}
+                  image={plant.cover_image}
+                  name={plant.name}
+                  price={plant.price}
+                  discountPercent={plant.discount_percent}
+                  isTrending={plant.is_trending}
+                  onClick={() => navigate(`/plants/${plant.id}`)}
+                  onBuyClick={() => navigate(`/plants/${plant.id}`)}
+                />
+              ))}
+            </Carousel>
+          </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
               Bizning natijalar
             </h2>
             <p className="text-gray-600">
@@ -168,7 +191,7 @@ export const HomePage: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {homeData.top_stats.map((stat, index) => (
               <motion.div
                 key={stat.key}
@@ -197,16 +220,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Shops Section */}
-      <section className="py-16">
+      <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
               Bizning do'konlar
             </h2>
             <p className="text-gray-600">
@@ -216,22 +239,22 @@ export const HomePage: React.FC = () => {
 
           <HorizontalScrollCarousel className="pb-4">
             {homeData.shops.map((shop) => (
-              <Card key={shop.id} className="w-80 flex-shrink-0">
-                <div className="relative h-48">
+              <Card key={shop.id} className="w-72 sm:w-80 flex-shrink-0">
+                <div className="relative h-40 sm:h-48">
                   <img
-                    src={shop.cover_image || '/placeholder-shop.jpg'}
+                    src={getImageUrl(shop.cover_image)}
                     alt={shop.name}
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
                 </div>
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <h3 className="font-semibold text-lg text-gray-900 mb-2">
                     {shop.name}
                   </h3>
                   <div className="flex items-center text-gray-600">
                     <MapPinIcon className="w-4 h-4 mr-2" />
-                    <span>{shop.location_text}</span>
+                    <span className="text-sm sm:text-base">{shop.location_text}</span>
                   </div>
                 </div>
               </Card>
@@ -241,16 +264,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Tips Section */}
-      <section className="py-16 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
               O'simlik parvarishlash bo'yicha maslahatlar
             </h2>
             <p className="text-gray-600">
@@ -258,7 +281,7 @@ export const HomePage: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
                 icon: '🌱',
@@ -283,12 +306,12 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="text-center p-6 h-full">
-                  <div className="text-4xl mb-4">{tip.icon}</div>
-                  <h3 className="font-semibold text-lg text-gray-900 mb-3">
+                <Card className="text-center p-4 sm:p-6 h-full">
+                  <div className="text-3xl sm:text-4xl mb-3 sm:mb-4">{tip.icon}</div>
+                  <h3 className="font-semibold text-lg text-gray-900 mb-2 sm:mb-3">
                     {tip.title}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-gray-600 text-sm sm:text-base">
                     {tip.description}
                   </p>
                 </Card>

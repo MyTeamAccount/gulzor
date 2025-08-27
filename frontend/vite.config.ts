@@ -5,8 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    host: true,
+    host: '0.0.0.0', // Allow external connections
+    strictPort: true,
   },
+  assetsInclude: ['**/*.json'],
 })
 
 

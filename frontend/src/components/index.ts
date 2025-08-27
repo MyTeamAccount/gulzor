@@ -1,10 +1,11 @@
 export { Button } from './Button';
 export { Card, ProductCard } from './Card';
 export { Carousel, HorizontalScrollCarousel } from './Carousel';
+export { CachedImage } from './CachedImage';
+export { ImageGallery } from './ImageGallery';
 export { Modal } from './Modal';
+export { Navigation } from './Navigation';
 export { StatCard } from './StatCard';
 export { Toast, ToastContainer } from './Toast';
 export type { ToastType } from './Toast';
-export { ImageGallery } from './ImageGallery';
-export { Navigation } from './Navigation';
-export { AppLayout } from './AppLayout';
+export { ErrorBoundary } from './ErrorBoundary';

@@ -67,6 +67,25 @@ body {
   }
 }
 
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+  /* Better touch targets */
+  button, a {
+    min-height: 15px;
+    min-width: 15px;
+  }
+  
+  /* Prevent horizontal scroll on mobile */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Better text readability on mobile */
+  p, span, div {
+    word-wrap: break-word;
+  }
+}
+
 /* Focus styles */
 .focus-visible:focus {
   outline: 2px solid #16A34A;

@@ -37,7 +37,8 @@ def get_home_data(db: Session = Depends(get_db)):
             name=plant.name,
             price=plant.price,
             discount_percent=plant.discount_percent,
-            cover_image=plant.cover_image or ""
+            cover_image=plant.cover_image or "",
+            is_trending=plant.is_trending
         )
         carousel_responses.append(carousel_response)
     

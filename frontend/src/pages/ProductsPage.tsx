@@ -16,6 +16,7 @@ import {
 } from '../components';
 import { api } from '../services/api';
 import { PlantResponse } from '../types/api';
+import { getImageUrl } from '../utils/imageUtils';
 
 interface FilterState {
   search: string;
@@ -137,7 +138,7 @@ export const ProductsPage: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-gradient-to-br from-primary-50 to-accent-50 py-16">
+      <section className="bg-gradient-to-br from-primary-50 to-accent-50 py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -145,10 +146,10 @@ export const ProductsPage: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
               Bizning mahsulotlar
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
               Tabiatning eng chiroyli o'simliklarini tanlang va uyingizni yashil qiling
             </p>
           </motion.div>
@@ -156,9 +157,9 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Search and Filters */}
-      <section className="py-8 bg-white border-b border-gray-200">
+      <section className="py-6 sm:py-8 bg-white border-b border-gray-200">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-4 items-center">
+          <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center">
             {/* Search */}
             <div className="flex-1 w-full lg:w-auto">
               <div className="relative">
@@ -177,10 +178,10 @@ export const ProductsPage: React.FC = () => {
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2"
+              className="flex items-center justify-center gap-2 px-4 py-3"
             >
               <FunnelIcon className="w-5 h-5" />
-              Filtrlar
+              <span className="hidden sm:inline">Filtrlar</span>
             </Button>
 
             {/* Sort */}
@@ -205,9 +206,9 @@ export const ProductsPage: React.FC = () => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="mt-6 p-6 bg-gray-50 rounded-2xl"
+              className="mt-6 p-4 sm:p-6 bg-gray-50 rounded-2xl"
             >
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {/* Trending Filter */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -223,7 +224,7 @@ export const ProductsPage: React.FC = () => {
                         className="mr-2"
                       />
                       <FireIcon className="w-4 h-4 text-orange-500 mr-2" />
-                      Faqat trenddagi
+                      <span className="text-sm">Faqat trenddagi</span>
                     </label>
                     <label className="flex items-center">
                       <input
@@ -233,7 +234,7 @@ export const ProductsPage: React.FC = () => {
                         onChange={() => handleFilterChange('isTrending', false)}
                         className="mr-2"
                       />
-                      Barcha mahsulotlar
+                      <span className="text-sm">Barcha mahsulotlar</span>
                     </label>
                   </div>
                 </div>
@@ -249,7 +250,7 @@ export const ProductsPage: React.FC = () => {
                       placeholder="Min"
                       value={filters.priceRange[0]}
                       onChange={(e) => handleFilterChange('priceRange', [parseInt(e.target.value) || 0, filters.priceRange[1]])}
-                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 text-sm"
                     />
                     <span className="flex items-center text-gray-500">-</span>
                     <input
@@ -257,7 +258,7 @@ export const ProductsPage: React.FC = () => {
                       placeholder="Max"
                       value={filters.priceRange[1]}
                       onChange={(e) => handleFilterChange('priceRange', [filters.priceRange[0], parseInt(e.target.value) || 1000000])}
-                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 text-sm"
                     />
                   </div>
                 </div>
@@ -279,15 +280,15 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Products Grid */}
-      <section className="py-12">
+      <section className="py-8 sm:py-12">
         <div className="container mx-auto px-4">
           {/* Results Count */}
-          <div className="flex justify-between items-center mb-8">
-            <p className="text-gray-600">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-2">
+            <p className="text-gray-600 text-sm sm:text-base">
               {plants.length} ta mahsulot topildi
             </p>
             {filters.search && (
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-500">
                 <MagnifyingGlassIcon className="w-4 h-4" />
                 "{filters.search}" uchun natijalar
               </div>
@@ -300,7 +301,7 @@ export const ProductsPage: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
             >
               {plants.map((plant, index) => (
                 <motion.div
@@ -310,7 +311,7 @@ export const ProductsPage: React.FC = () => {
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
                   <ProductCard
-                    image={plant.cover_image || '/placeholder-plant.jpg'}
+                    image={getImageUrl(plant.cover_image)}
                     name={plant.name}
                     price={plant.price}
                     discountPercent={plant.discount_percent}
@@ -325,16 +326,16 @@ export const ProductsPage: React.FC = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-16"
+              className="text-center py-12 sm:py-16"
             >
-              <div className="max-w-md mx-auto">
-                <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MagnifyingGlassIcon className="w-12 h-12 text-gray-400" />
+              <div className="max-w-md mx-auto px-4">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MagnifyingGlassIcon className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
                   Mahsulot topilmadi
                 </h3>
-                <p className="text-gray-600 mb-6">
+                <p className="text-gray-600 mb-6 text-sm sm:text-base">
                   Qidiruv natijalariga mos mahsulot topilmadi. Boshqa kalit so'zlar bilan urinib ko'ring.
                 </p>
                 <Button onClick={clearFilters}>

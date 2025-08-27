@@ -156,9 +156,9 @@ def create_plants(db: Session, categories):
 def create_plant_images(db: Session, plants):
     """Create sample plant images."""
     sample_images = [
-        "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1719266906-live-majesty-palm-plant-w-grow-pot-xl-6679ee546c94b.jpg?crop=0.803xw:1.00xh;0.0994xw,0&resize=980:*",
         "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
-        "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0B1UQ_9ySHp96Hp69nxPP7byyWI0PzNkCGA&s",
         "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",
         "https://cdn.shopify.com/s/files/1/0579/4794/7188/files/zz_plant_b05946da-47a6-4de4-b27c-37fcdb404e00_1024x1024.jpg?v=1670944678",
         "https://www.elfinview.com/wp-content/uploads/2024/06/Calathea-Tropical-Indoor-Plants-919x1024.webp",

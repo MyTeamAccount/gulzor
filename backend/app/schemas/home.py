@@ -20,6 +20,7 @@ class CarouselPlantResponse(BaseModel):
     price: int
     discount_percent: int
     cover_image: str
+    is_trending: bool
 
 
 class HomeResponse(BaseModel):
