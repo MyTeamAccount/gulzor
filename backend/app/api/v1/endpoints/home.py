@@ -5,6 +5,7 @@ from sqlalchemy import func
 from app.core.database import get_db
 from app.models import Plant, Shop, Order
 from app.schemas.home import HomeResponse, TopStatResponse, TrendingPlantResponse, CarouselPlantResponse
+from app.schemas.shop import ShopResponse
 
 router = APIRouter()
 
@@ -57,14 +58,14 @@ def get_home_data(db: Session = Depends(get_db)):
     shops = db.query(Shop).limit(10).all()
     shop_responses = []
     for shop in shops:
-        shop_response = {
-            "id": shop.id,
-            "name": shop.name,
-            "location_text": shop.location_text,
-            "lat": shop.lat,
-            "lng": shop.lng,
-            "cover_image": shop.cover_image
-        }
+        shop_response = ShopResponse(
+            id=shop.id,
+            name=shop.name,
+            location_text=shop.location_text,
+            lat=shop.lat,
+            lng=shop.lng,
+            cover_image=shop.cover_image
+        )
         shop_responses.append(shop_response)
     
     return HomeResponse(

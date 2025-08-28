@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import List
+from .shop import ShopResponse
 
 
 class TopStatResponse(BaseModel):
@@ -27,11 +28,7 @@ class HomeResponse(BaseModel):
     trending: List[TrendingPlantResponse]
     carousel: List[CarouselPlantResponse]
     top_stats: List[TopStatResponse]
-    shops: List["ShopResponse"]
+    shops: List[ShopResponse]
 
     class Config:
         from_attributes = True
-
-
-# Import here to avoid circular imports
-from .shop import ShopResponse
