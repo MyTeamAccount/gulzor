@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     # Database - Use environment variables or defaults
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL", 
-        "postgresql://postgres:your_password@localhost:5432/gulzor"
+        "postgresql://postgres:1234@localhost:5432/gulzor"
     )
     
     # CORS - Fixed as list instead of string
