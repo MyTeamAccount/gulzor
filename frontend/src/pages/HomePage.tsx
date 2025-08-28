@@ -92,7 +92,7 @@ export const HomePage: React.FC = () => {
                 <Button 
                   size="lg" 
                   className="text-lg px-8 py-4 bg-green-600 hover:bg-green-700 border-green-600 hover:border-green-700 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                  onClick={() => navigate('/plants/3')}
+                  onClick={() => navigate('/plants/5')}
                 >
                   Hozir buyurtma bering
                 </Button>
@@ -123,10 +123,8 @@ export const HomePage: React.FC = () => {
                   {/* Main product image with decorative elements */}
                   <div className="relative">
                     <img
-                      src={getImageUrl(
-                        homeData.trending.find(p => p.id === 3)?.cover_image
-                      )}
-                      alt={homeData.trending[0].name}
+                      src="/placeholder-plant.jpg"
+                      alt={homeData.trending[0].name} 
                       className="w-80 h-96 sm:w-96 sm:h-[28rem] lg:w-[28rem] lg:h-[32rem] object-cover rounded-2xl shadow-2xl transform rotate-3 group-hover:rotate-0 transition-transform duration-500"
                       loading="lazy"
                     />
@@ -149,9 +147,9 @@ export const HomePage: React.FC = () => {
                     {/* Price tag */}
                     <div className="absolute top-8 -right-4 bg-white rounded-lg p-3 shadow-lg transform rotate-12">
                       <div className="text-center">
-                        <div className="text-xs text-gray-500 line-through">165,000 so'm</div>
-                        <div className="text-lg font-bold text-green-600">132,000 so'm</div>
-                        <div className="text-xs text-gray-500">Ayol Baxti guli</div>
+                        <div className="text-xs text-gray-500 line-through">140,000 so'm</div>
+                        <div className="text-lg font-bold text-green-600">120,000 so'm</div>
+                        <div className="text-xs text-gray-500">Kalateya guli</div>
                       </div>
                     </div>
                   </div>
