@@ -11,7 +11,7 @@ class OrderItemCreate(BaseModel):
 class UserInfo(BaseModel):
     name: str = Field(..., min_length=1, max_length=255)
     phone: str = Field(..., min_length=1, max_length=50)
-    address: str = Field(..., min_length=1)
+    address: Optional[str] = Field(None, min_length=1)
 
 
 class OrderCreate(BaseModel):
@@ -19,9 +19,29 @@ class OrderCreate(BaseModel):
     items: List[OrderItemCreate] = Field(..., min_items=1)
 
 
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    phone: str
+    address: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class PlantInfo(BaseModel):
+    id: int
+    name: str
+    cover_image: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
 class OrderItemResponse(BaseModel):
     id: int
     plant_id: int
+    plant: Optional[PlantInfo] = None
     unit_price: int
     quantity: int
     discount_percent: int = 0
@@ -33,6 +53,7 @@ class OrderItemResponse(BaseModel):
 class OrderResponse(BaseModel):
     id: int
     user_id: Optional[int] = None
+    user: Optional[UserResponse] = None
     total_amount: int
     discount_amount: int = 0
     delivery_fee: int = 0

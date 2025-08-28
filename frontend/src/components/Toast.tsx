@@ -63,10 +63,14 @@ export const Toast: React.FC<ToastProps> = ({
 
   return (
     <motion.div
+      layout
       initial={{ opacity: 0, x: 300, scale: 0.3 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: 300, scale: 0.5 }}
-      transition={{ duration: 0.3 }}
+      transition={{ 
+        duration: 0.3,
+        layout: { duration: 0.2 }
+      }}
       className={`bg-white border-l-4 ${config.borderColor} rounded-lg shadow-lg p-4 max-w-sm w-full`}
       role="alert"
       aria-live="polite"
@@ -105,10 +109,12 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
   onClose,
 }) => {
   return (
-    <div className="fixed top-4 right-4 z-50 space-y-2">
-      <AnimatePresence>
+    <div className="fixed top-4 right-4 z-50 space-y-2 pointer-events-none">
+      <AnimatePresence mode="popLayout">
         {toasts.map((toast) => (
-          <Toast key={toast.id} {...toast} onClose={onClose} />
+          <div key={toast.id} className="pointer-events-auto">
+            <Toast {...toast} onClose={onClose} />
+          </div>
         ))}
       </AnimatePresence>
     </div>

@@ -73,11 +73,17 @@ class ApiService {
     try {
       console.log(`🌐 API Request: ${url}`);
       
+      // Get auth token from localStorage
+      const token = localStorage.getItem('auth_token');
+      
+      console.log('🔑 Auth token:', token ? 'Present' : 'Missing');
+      
       const response = await fetch(url, {
         ...options,
         signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` }),
           ...options.headers,
         },
       });
@@ -85,7 +91,9 @@ class ApiService {
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorText = await response.text().catch(() => response.statusText);
+        console.error(`❌ API Error (${response.status}): ${errorText}`);
+        throw new Error(`HTTP error! status: ${response.status} - ${errorText}`);
       }
 
       const data = await response.json();
@@ -146,7 +154,7 @@ export const apiService = new ApiService();
 export const api = {
   // Home
   getHome: (): Promise<HomeResponse> => 
-    fetchApi<HomeResponse>('/home/'),
+    fetchApi<HomeResponse>('/home'),
 
   // Plants
   getPlants: (params?: {

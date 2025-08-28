@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import List, Optional
 import math
+from datetime import datetime
 
 from app.core.database import get_db
 from app.models import Order, OrderItem, Plant, User
 from app.schemas.order import OrderCreate, OrderResponse, OrderListResponse, OrderCreateResponse
+from app.api.v1.endpoints.auth import get_current_user
 
 router = APIRouter()
 
@@ -15,15 +17,28 @@ def create_order(order_data: OrderCreate, db: Session = Depends(get_db)):
     """
     Create a new order with business logic for pricing and discounts.
     """
-    # Find or create user
+    # Find or create user by phone
     user = db.query(User).filter(User.phone == order_data.user.phone).first()
     if not user:
+        # Auto-create user if phone doesn't exist
         user = User(
             name=order_data.user.name,
-            phone=order_data.user.phone
+            phone=order_data.user.phone,
+            address=order_data.user.address,
+            last_login=datetime.utcnow()
         )
         db.add(user)
-        db.flush()  # Get the user ID
+        db.commit()  # Save user to database
+        db.refresh(user)  # Refresh to get the ID
+        print(f"Auto-created user for order: {user.name} ({user.phone})")
+    else:
+        # Update user info if provided
+        if order_data.user.name and order_data.user.name != user.name:
+            user.name = order_data.user.name
+        if order_data.user.address and order_data.user.address != user.address:
+            user.address = order_data.user.address
+        user.last_login = datetime.utcnow()
+        db.commit()  # Save user updates
     
     # Calculate order totals
     total_amount = 0
@@ -83,6 +98,7 @@ def create_order(order_data: OrderCreate, db: Session = Depends(get_db)):
 
 @router.get("/", response_model=OrderListResponse)
 def get_orders(
+    current_user: Optional[User] = Depends(get_current_user),
     user_id: Optional[int] = Query(None, description="Filter by user ID"),
     phone: Optional[str] = Query(None, description="Filter by user phone"),
     page: int = Query(0, ge=0, description="Page number"),
@@ -91,14 +107,27 @@ def get_orders(
 ):
     """
     Get paginated list of orders with filtering options.
+    If authenticated, shows only user's orders. If not authenticated, requires admin privileges.
     """
     query = db.query(Order)
     
-    # Apply filters
-    if user_id:
+    # If user is authenticated, show only their orders
+    if current_user:
+        query = query.filter(Order.user_id == current_user.id)
+    else:
+        # For unauthenticated requests, return empty or require admin
+        return OrderListResponse(content=[], pageable={
+            "page": page,
+            "size": size,
+            "totalElements": 0,
+            "totalPages": 0
+        })
+    
+    # Apply additional filters if provided (for admin use)
+    if user_id and current_user:  # Only allow if admin in future
         query = query.filter(Order.user_id == user_id)
     
-    if phone:
+    if phone and current_user:  # Only allow if admin in future
         user = db.query(User).filter(User.phone == phone).first()
         if user:
             query = query.filter(Order.user_id == user.id)
@@ -112,22 +141,46 @@ def get_orders(
     # Convert to response models
     order_responses = []
     for order in orders:
-        # Get order items
+        # Get order items with plant information
         items = db.query(OrderItem).filter(OrderItem.order_id == order.id).all()
         item_responses = []
         for item in items:
+            # Get plant information
+            plant = db.query(Plant).filter(Plant.id == item.plant_id).first()
+            plant_info = None
+            if plant:
+                plant_info = {
+                    "id": plant.id,
+                    "name": plant.name,
+                    "cover_image": plant.cover_image
+                }
+            
             item_response = {
                 "id": item.id,
                 "plant_id": item.plant_id,
+                "plant": plant_info,
                 "unit_price": item.unit_price,
                 "quantity": item.quantity,
                 "discount_percent": item.discount_percent
             }
             item_responses.append(item_response)
         
+        # Get user information
+        user_info = None
+        if order.user_id:
+            user = db.query(User).filter(User.id == order.user_id).first()
+            if user:
+                user_info = {
+                    "id": user.id,
+                    "name": user.name,
+                    "phone": user.phone,
+                    "address": user.address
+                }
+        
         order_response = OrderResponse(
             id=order.id,
             user_id=order.user_id,
+            user=user_info,
             total_amount=order.total_amount,
             discount_amount=order.discount_amount,
             delivery_fee=order.delivery_fee,
@@ -186,9 +239,18 @@ def get_user_orders(
             }
             item_responses.append(item_response)
         
+        # Get user information
+        user_info = {
+            "id": user.id,
+            "name": user.name,
+            "phone": user.phone,
+            "address": user.address
+        }
+        
         order_response = OrderResponse(
             id=order.id,
             user_id=order.user_id,
+            user=user_info,
             total_amount=order.total_amount,
             discount_amount=order.discount_amount,
             delivery_fee=order.delivery_fee,

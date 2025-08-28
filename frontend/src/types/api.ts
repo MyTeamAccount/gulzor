@@ -90,7 +90,7 @@ export interface OrderItemCreate {
 export interface UserInfo {
   name: string;
   phone: string;
-  address: string;
+  address?: string;
 }
 
 export interface OrderCreate {
@@ -98,9 +98,23 @@ export interface OrderCreate {
   items: OrderItemCreate[];
 }
 
+export interface PlantInfo {
+  id: number;
+  name: string;
+  cover_image?: string;
+}
+
+export interface UserResponse {
+  id: number;
+  name: string;
+  phone: string;
+  address?: string;
+}
+
 export interface OrderItemResponse {
   id: number;
   plant_id: number;
+  plant?: PlantInfo;
   unit_price: number;
   quantity: number;
   discount_percent: number;
@@ -109,6 +123,7 @@ export interface OrderItemResponse {
 export interface OrderResponse {
   id: number;
   user_id?: number;
+  user?: UserResponse;
   total_amount: number;
   discount_amount: number;
   delivery_fee: number;

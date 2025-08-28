@@ -9,7 +9,8 @@ export const Navigation: React.FC = () => {
 
   const navItems = [
     { path: '/', label: 'Bosh sahifa', icon: HomeIcon },
-    { path: '/products', label: 'Mahsulotlar', icon: ShoppingBagIcon },
+    { path: '/products', label: 'Mahsulotlar', icon: SparklesIcon },
+    { path: '/orders', label: 'Buyurtmalarim', icon: ShoppingBagIcon },
   ];
 
   const toggleMobileMenu = () => {
@@ -25,10 +26,12 @@ export const Navigation: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2" onClick={closeMobileMenu}>
-            <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
-              <SparklesIcon className="w-5 h-5 text-white" />
-            </div>
+          <Link to="/" className="flex items-center space-x-3" onClick={closeMobileMenu}>
+            <img 
+              src="/logo_gulzor.jpg" 
+              alt="Gulzor Logo" 
+              className="w-10 h-10 rounded-lg object-cover"
+            />
             <span className="text-xl font-bold text-gray-900">Gulzor</span>
           </Link>
 
